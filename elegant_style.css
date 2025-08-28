@@ -1,0 +1,141 @@
+/* --- Variáveis CSS para Temas Dinâmicos --- */
+
+:root {
+    /* Tema Claro (Padrão) */
+    --color-bg-1: #f5f5dc;
+    /* Marfim */
+    --color-bg-2: #e1cb9a;
+    /* Dourado suave */
+    --color-text-heading: #4a3f35;
+    --color-text-body: #5c524a;
+    --color-glass-bg: rgba(255, 255, 255, 0.4);
+    --color-glass-border: rgba(255, 255, 255, 0.6);
+    --color-glass-fallback: rgba(245, 245, 220, 0.85);
+    /* Fallback para marfim sólido */
+    --color-pattern: rgba(0, 0, 0, 0.04);
+    /* Fontes */
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Inter', sans-serif;
+}
+
+
+/* --- Tema Escuro Refinado --- */
+
+@media (prefers-color-scheme: dark) {
+     :root {
+        --color-bg-1: #2c2c2c;
+        /* Cinza quente */
+        --color-bg-2: #4a3f35;
+        /* Marrom escuro */
+        --color-text-heading: #e0e0e0;
+        --color-text-body: #c7c7c7;
+        --color-glass-bg: rgba(44, 44, 44, 0.3);
+        --color-glass-border: rgba(176, 141, 87, 0.2);
+        /* Dourado fosco */
+        --color-glass-fallback: rgba(44, 44, 44, 0.9);
+        --color-pattern: rgba(255, 255, 255, 0.03);
+    }
+}
+
+
+/* --- Estilos Globais e Layout --- */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--color-text-body);
+    /* Gradiente radial sutil */
+    background: radial-gradient(circle at 50% 50%, var(--color-bg-1), var(--color-bg-2));
+    /* Layout centralizado com Grid */
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    box-sizing: border-box;
+    transition: background 0.5s ease;
+}
+
+
+/* --- Card de Vidro Polido --- */
+
+.glass-card {
+    width: 100%;
+    max-width: 60ch;
+    /* Limita a largura para melhor legibilidade */
+    padding: 3rem;
+    border-radius: 15px;
+    border: 1px solid var(--color-glass-border);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    /* Animação sutil na interação */
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+
+/* --- Fallback e Efeito de Vidro com @supports --- */
+
+.glass-card {
+    background-color: var(--color-glass-fallback);
+}
+
+@supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+    .glass-card {
+        background-color: var(--color-glass-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+    }
+}
+
+
+/* --- Tipografia Fluida com clamp() --- */
+
+.glass-card h2 {
+    font-family: var(--font-serif);
+    color: var(--color-text-heading);
+    /* Tamanho da fonte: mínimo 2rem, ideal 6vw, máximo 3.5rem */
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    margin: 0 0 1rem 0;
+    line-height: 1.2;
+}
+
+.glass-card p {
+    /* Tamanho da fonte: mínimo 1rem, ideal 2vw, máximo 1.15rem */
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* --- Responsividade Adicional --- */
+
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+    .glass-card {
+        padding: 2rem;
+    }
+}
+
+
+/* --- Variáveis CSS para Temas Dinâmicos --- */
+
+:root {
+    /* Paleta de cores suave - Estilo Preto */
+    --color-bg-1: #2d3436;
+    /* Cinza escuro */
+    --color-bg-2: #1d1d1d;
+    /* Quase preto */
+    --color-bg-3: #000000;
+    /* Preto */
+    --color-text: #dfe6e9;
+    /* Cinza claro suave */
+    --color-glass-bg: rgba(255, 255, 255, 0.05);
+    --color-glass-border: rgba(255, 255, 255, 0.15);
+    --font-main: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}

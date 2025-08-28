@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hypercars - Elite Automotive Excellence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            /* Elite Luxury Automotive Palette */
+            --obsidian-black: #0B0B0B;
+            --carbon-black: #1A1A1A;
+            --shadow-black: #2B2B2B;
+            --steel-black: #3A3A3A;
+            --gunmetal: #4A4A4A;
+            --champagne-gold: #D4AF37;
+            --royal-gold: #FFD700;
+            --antique-gold: #B8860B;
+            --rose-gold: #E6B8A2;
+            --platinum-gold: #F7E98E;
+            --pearl-white: #F8F8FF;
+            --ivory-white: #FFFFF0;
+            --platinum-white: #E5E4E2;
+            --silver-white: #C0C0C0;
+            --chrome-white: #F5F5F5;
+            /* Premium Gradients */
+            --gold-premium: linear-gradient(135deg, #B8860B 0%, #D4AF37 25%, #FFD700 50%, #F7E98E 75%, #D4AF37 100%);
+            --black-premium: linear-gradient(135deg, #0B0B0B 0%, #1A1A1A 25%, #2B2B2B 50%, #1A1A1A 75%, #0B0B0B 100%);
+            --white-premium: linear-gradient(135deg, #F8F8FF 0%, #FFFFF0 25%, #E5E4E2 50%, #F5F5F5 75%, #F8F8FF 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: /* Subtle luxury accents */
+            radial-gradient(ellipse at top left, rgba(212, 175, 55, 0.04) 0%, transparent 50%), radial-gradient(ellipse at top right, rgba(255, 215, 0, 0.03) 0%, transparent 50%), radial-gradient(ellipse at bottom center, rgba(184, 134, 11, 0.03) 0%, transparent 60%), /* Refined texture */
+            linear-gradient(135deg, rgba(255, 255, 255, 0.005) 0%, transparent 50%, rgba(212, 175, 55, 0.01) 100%), /* Main elegant gradient */
+            linear-gradient(135deg, #0B0B0B 0%, #1A1A1A 25%, #2B2B2B 50%, #1A1A1A 75%, #0B0B0B 100%);
+            min-height: 100vh;
+            color: var(--pearl-white);
+            padding-top: 100px;
+            /* Adiciona padding para o conteúdo não ficar por baixo do header fixo */
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: /* Delicate weave pattern */
+            repeating-linear-gradient( 0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.003) 2px, rgba(255, 255, 255, 0.003) 3px, transparent 3px, transparent 6px), repeating-linear-gradient( 90deg, transparent, transparent 2px, rgba(255, 255, 255, 0.002) 2px, rgba(255, 255, 255, 0.002) 3px, transparent 3px, transparent 6px);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient( 45deg, transparent 30%, rgba(212, 175, 55, 0.02) 49%, rgba(255, 215, 0, 0.04) 50%, rgba(212, 175, 55, 0.02) 51%, transparent 70%);
+            animation: subtleLightSweep 15s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.3;
+        }
+        
+        @keyframes subtleLightSweep {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        .luxury-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .luxury-particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatLuxury 12s infinite ease-in-out;
+        }
+        
+        .luxury-particle.gold {
+            background: radial-gradient(circle, var(--champagne-gold) 0%, var(--antique-gold) 70%, transparent 100%);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .luxury-particle.white {
+            background: radial-gradient(circle, var(--pearl-white) 0%, var(--platinum-white) 70%, transparent 100%);
+            box-shadow: 0 0 15px rgba(248, 248, 255, 0.3);
+        }
+        
+        .luxury-particle.small {
+            width: 3px;
+            height: 3px;
+        }
+        
+        .luxury-particle.medium {
+            width: 5px;
+            height: 5px;
+        }
+        
+        .luxury-particle.large {
+            width: 8px;
+            height: 8px;
+        }
+        
+        @keyframes floatLuxury {
+            0%,
+            100% {
+                transform: translateY(0) translateX(0) scale(0.8);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translateY(-20vh) translateX(10px) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-50vh) translateX(-15px) scale(1.2);
+                opacity: 1;
+            }
+            75% {
+                transform: translateY(-80vh) translateX(20px) scale(0.9);
+                opacity: 0.6;
+            }
+        }
+        
+        .elite-navigation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            /* Altura fixa para a barra de navegação */
+            background: linear-gradient( 180deg, rgba(11, 11, 11, 0.95) 0%, rgba(26, 26, 26, 0.8) 50%, rgba(43, 43, 43, 0.4) 80%, transparent 100%);
+            backdrop-filter: blur(25px) saturate(1.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-luxury-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3rem;
+            width: 100%;
+        }
+        
+        .elite-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: var(--gold-premium);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+            letter-spacing: 4px;
+            position: relative;
+            text-transform: uppercase;
+        }
+        
+        .elite-logo::before {
+            content: '◊';
+            position: absolute;
+            left: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--champagne-gold);
+            font-size: 1.5rem;
+        }
+        
+        .elite-logo::after {
+            content: '◊';
+            position: absolute;
+            right: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--champagne-gold);
+            font-size: 1.5rem;
+        }
+        
+        .logo-link {
+            text-decoration: none;
+        }
+        
+        .nav-link-text {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .luxury-nav-item:hover .nav-link-text {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .luxury-nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .luxury-nav-item {
+            position: relative;
+        }
+        
+        .luxury-nav-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, var(--shadow-black), var(--obsidian-black));
+            border-radius: 50%;
+            border: 2px solid var(--champagne-gold);
+            color: var(--platinum-white);
+            text-decoration: none;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .luxury-nav-link:hover,
+        .luxury-nav-link.active {
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6), 0 0 30px rgba(212, 175, 55, 0.5);
+            border-color: var(--royal-gold);
+        }
+        
+        .luxury-nav-link svg {
+            width: 38px;
+            height: 38px;
+            fill: currentColor;
+            transition: transform 0.3s ease;
+            z-index: 2;
+        }
+        
+        .luxury-nav-link:hover svg {
+            transform: scale(1.1);
+        }
+        
+        .elite-section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 6rem;
+            background: var(--gold-premium);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            letter-spacing: 3px;
+            position: relative;
+            text-transform: uppercase;
+            text-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+        }
+        
+        .elite-section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: var(--gold-premium);
+            border-radius: 2px;
+        }
+        
+        .hypercar-gallery-section {
+            padding: 12rem 3rem 4rem;
+            max-width: 1800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .hypercar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+        }
+        
+        .hypercar-card {
+            background: var(--black-premium);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hypercar-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7), 0 0 40px rgba(212, 175, 55, 0.3);
+            border-color: var(--royal-gold);
+        }
+        
+        .hypercar-card-image-wrapper {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .hypercar-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .hypercar-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .hypercar-card-content {
+            padding: 2rem;
+        }
+        
+        .hypercar-card-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--champagne-gold);
+            margin-bottom: 1rem;
+        }
+        
+        .hypercar-card-specs {
+            color: var(--platinum-white);
+            line-height: 1.7;
+            text-align: left;
+        }
+        
+        .hypercar-card-specs strong {
+            color: var(--royal-gold);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Elite Particle System -->
+    <div class="luxury-particles" id="luxuryParticles"></div>
+
+    <!-- Elite Navigation -->
+    <nav class="elite-navigation">
+        <div class="nav-luxury-container">
+            <a href="index.html" class="logo-link">
+                <div class="elite-logo">PRESTIGE</div>
+            </a>
+            <ul class="luxury-nav-menu">
+                <li class="luxury-nav-item">
+                    <a href="hypercars.html" class="luxury-nav-link active" title="Hypercars">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.33 5.23A3.34 3.34 0 0 0 17.5 4H6.5a3.34 3.34 0 0 0-2.83 1.23L1 11v8a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h16v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-8l-2.67-5.77ZM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM4.12 9l2.38-5h11l2.38 5H4.12Z"/></svg>
+                    </a>
+                    <span class="nav-link-text">Hypercars</span>
+                </li>
+                <li class="luxury-nav-item">
+                    <a href="grand-tourer.html" class="luxury-nav-link" title="Grand Tourer">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8Zm0-12a4 4 0 1 0 4 4 4 4 0 0 0-4-4Zm0 6a2 2 0 1 1 2-2 2 2 0 0 1-2 2Z"/><path d="M12 11a1 1 0 1 0-1-1 1 1 0 0 0 1 1Z"/></svg>
+                    </a>
+                    <span class="nav-link-text">Grand Tourer</span>
+                </li>
+                <li class="luxury-nav-item">
+                    <a href="sport-elite.html" class="luxury-nav-link" title="Sport Elite">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.69 7.31A9.91 9.91 0 0 0 12 2 9.91 9.91 0 0 0 4.31 7.31 9.9 9.9 0 0 0 2 15v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a9.9 9.9 0 0 0-2.31-7.69ZM12 18a6 6 0 1 1 6-6 6 6 0 0 1-6 6Zm0-10a4 4 0 1 0 4 4 4 4 0 0 0-4-4Z"/><path d="m13.09 9.4-3.53 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l3.54-3.53a1 1 0 0 0-1.42-1.42Z"/></svg>
+                    </a>
+                    <span class="nav-link-text">Sport Elite</span>
+                </li>
+                <li class="luxury-nav-item">
+                    <a href="collection.html" class="luxury-nav-link" title="Collection">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.82 2.43a1 1 0 0 0-1.64 0l-4 6A1 1 0 0 0 8 10h8a1 1 0 0 0 .82-1.57ZM12 13a1 1 0 0 0-1 1v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-1-1Zm-6 5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Zm12 0a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg>
+                    </a>
+                    <span class="nav-link-text">Collection</span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hypercar-gallery-section">
+            <h2 class="elite-section-title">GALERIA DE HYPERCARS</h2>
+            <div class="hypercar-grid">
+                <!-- Card 1 -->
+                <div class="hypercar-card">
+                    <div class="hypercar-card-image-wrapper">
+                        <img src="https://images.pexels.com/photos/3972755/pexels-photo-3972755.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Black Supercar">
+                    </div>
+                    <div class="hypercar-card-content">
+                        <h3 class="hypercar-card-title">Aventador SVJ</h3>
+                        <p class="hypercar-card-specs">
+                            <strong>Motor:</strong> V12<br>
+                            <strong>Potência:</strong> 770 HP<br>
+                            <strong>0-100 km/h:</strong> 2.8s<br>
+                            <strong>Vel. Máxima:</strong> > 350 km/h
+                        </p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="hypercar-card">
+                    <div class="hypercar-card-image-wrapper">
+                        <img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Black Sports Car">
+                    </div>
+                    <div class="hypercar-card-content">
+                        <h3 class="hypercar-card-title">Huracán Performante</h3>
+                        <p class="hypercar-card-specs">
+                            <strong>Motor:</strong> V10<br>
+                            <strong>Potência:</strong> 640 HP<br>
+                            <strong>0-100 km/h:</strong> 2.9s<br>
+                            <strong>Vel. Máxima:</strong> 310 km/h
+                        </p>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="hypercar-card">
+                    <div class="hypercar-card-image-wrapper">
+                        <img src="https://images.pexels.com/photos/1402787/pexels-photo-1402787.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Dark Supercar">
+                    </div>
+                    <div class="hypercar-card-content">
+                        <h3 class="hypercar-card-title">Centenario</h3>
+                        <p class="hypercar-card-specs">
+                            <strong>Motor:</strong> V12<br>
+                            <strong>Potência:</strong> 770 HP<br>
+                            <strong>0-100 km/h:</strong> 2.8s<br>
+                            <strong>Vel. Máxima:</strong> 350 km/h
+                        </p>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="hypercar-card">
+                    <div class="hypercar-card-image-wrapper">
+                        <img src="https://images.pexels.com/photos/136872/pexels-photo-136872.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Aggressive Black Supercar">
+                    </div>
+                    <div class="hypercar-card-content">
+                        <h3 class="hypercar-card-title">Veneno</h3>
+                        <p class="hypercar-card-specs">
+                            <strong>Motor:</strong> V12<br>
+                            <strong>Potência:</strong> 750 HP<br>
+                            <strong>0-100 km/h:</strong> 2.9s<br>
+                            <strong>Vel. Máxima:</strong> 355 km/h
+                        </p>
+                    </div>
+                </div>
+                <!-- Card 7 - Ferrari -->
+                <div class="hypercar-card">
+                    <div class="hypercar-card-image-wrapper">
+                        <img src="https://images.pexels.com/photos/951318/pexels-photo-951318.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Red Supercar">
+                    </div>
+                    <div class="hypercar-card-content">
+                        <h3 class="hypercar-card-title">Ferrari SF90</h3>
+                        <p class="hypercar-card-specs">
+                            <strong>Motor:</strong> V8 Híbrido Plug-in<br>
+                            <strong>Potência:</strong> 1000 HP<br>
+                            <strong>0-100 km/h:</strong> 2.5s<br>
+                            <strong>Vel. Máxima:</strong> 340 km/h
+                        </p>
+                    </div>
+                </div>
+                <!-- Card 8 - Mercedes -->
+                <div class="hypercar-card">
+                    <div class="hypercar-card-image-wrapper">
+                        <img src="https://images.pexels.com/photos/1637859/pexels-photo-1637859.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Silver Sports Car">
+                    </div>
+                    <div class="hypercar-card-content">
+                        <h3 class="hypercar-card-title">Mercedes-AMG ONE</h3>
+                        <p class="hypercar-card-specs">
+                            <strong>Motor:</strong> V6 Híbrido (F1 Tech)<br>
+                            <strong>Potência:</strong> 1063 HP<br>
+                            <strong>0-100 km/h:</strong> 2.9s<br>
+                            <strong>Vel. Máxima:</strong> 352 km/h
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Elite Luxury Particle System
+        function createLuxuryParticles() {
+            const container = document.getElementById('luxuryParticles');
+            const particleCount = 40;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'luxury-particle';
+
+                // Randomize type and size
+                const types = ['gold', 'white'];
+                const sizes = ['small', 'medium', 'large'];
+
+                particle.classList.add(types[Math.floor(Math.random() * types.length)]);
+                particle.classList.add(sizes[Math.floor(Math.random() * sizes.length)]);
+
+                // Random positioning and timing
+                const startX = Math.random() * window.innerWidth;
+                const duration = Math.random() * 8 + 10;
+                const delay = Math.random() * 8;
+
+                particle.style.left = startX + 'px';
+                particle.style.bottom = '0px';
+                particle.style.animationDuration = duration + 's';
+                particle.style.animationDelay = delay + 's';
+
+                container.appendChild(particle);
+            }
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            createLuxuryParticles();
+        });
+
+        // Handle window resize for particles
+        window.addEventListener('resize', () => {
+            const particleContainer = document.getElementById('luxuryParticles');
+            particleContainer.innerHTML = '';
+            createLuxuryParticles();
+        });
+    </script>
+</body>
+
+</html>
